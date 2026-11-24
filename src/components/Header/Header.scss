@@ -1,9 +1,17 @@
+@use "../../scss/abstracts/" as *;
+
 .c-header{
     display: flex;
     justify-content: space-between;
 
     &__logo{
-        width: 9.375rem;
+        width: 8.5rem;
         fill: var(--neutral-0);
+    }
+
+    @include breakpoint(37.5rem){
+        &__logo{
+            width: 12.5rem;
+        }
     }
 }

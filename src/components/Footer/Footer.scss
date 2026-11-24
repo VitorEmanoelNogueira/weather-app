@@ -1,8 +1,9 @@
 .c-footer {
-    font-size: 0.6875rem;
+    margin-block-start: 2rem;
+    font-size: var(--font-size-sm);
     text-align: center;
 }
 
-.c-footer a {
-    color: hsl(228, 45%, 44%);
+.c-footer__link {
+    color: hsl(233 70.78% 63.98%);
 }

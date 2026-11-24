@@ -5,23 +5,23 @@
         font-size: var(--font-size-sm);
         display: flex;
         gap: 0.5em;
-        padding: 0.5em;
+        padding: 0.5em 0.625em;
         color: var(--neutral-0);
         fill: var(--neutral-0);
         border: 1px solid transparent;
         anchor-name: --units-trigger;
-        
-        @include hover{
+
+        @include hover {
             background-color: var(--neutral-700);
         }
 
     }
 
-    &__icon-gear{
+    &__icon-gear {
         width: 0.875rem;
     }
 
-    &__icon-chevron{
+    &__icon-chevron {
         width: 0.625rem;
     }
 
@@ -47,7 +47,7 @@
         padding: 0;
     }
 
-    &__fieldset:not(:last-of-type){
+    &__fieldset:not(:last-of-type) {
         border-bottom: 1px solid var(--neutral-600);
         margin-block-end: 0.625em;
     }
@@ -63,10 +63,10 @@
         display: flex;
         justify-content: space-between;
 
-        &:has(input:checked){
+        &:has(input:checked) {
             background-color: var(--neutral-700);
-            
-            @include forced-colors{
+
+            @include forced-colors {
                 outline: 1px solid Highlight;
             }
         }
@@ -79,4 +79,21 @@
             content: url('../../assets/images/icon-checkmark.svg');
         }
     }
+
+    @include breakpoint(37.5rem) {
+        &__toggle-menu {
+            font-size: var(--font-size-md);
+            padding: 0.7em 0.9375em;
+            gap: 0.625em;
+        }
+
+        &__icon-gear {
+            width: auto;
+        }
+
+        &__icon-chevron {
+            width: auto;
+        }
+    }
+
 }

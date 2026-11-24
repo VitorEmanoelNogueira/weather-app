@@ -15,7 +15,9 @@ export default function DayForecast() {
 
                 <div className="c-day-forecast__weather">
                     <img className="c-day-forecast__climate-icon" width="320" height="320" src={iconSunny} alt="Sunny" />
-                    <p className="c-day-forecast__temperature">68°</p>
+                    <span className="c-day-forecast__temperature">68
+                        <span className="c-day-forecast__temperature-icon">°</span>
+                    </span>
                 </div>
             </div>
 

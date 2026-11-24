@@ -9,7 +9,7 @@ import Footer from "./components/Footer/Footer"
 
 function App() {
   return (
-    <>
+    <div className="l-container">
       <Header />
 
       <main className="l-main">
@@ -24,7 +24,7 @@ function App() {
       </main>
 
       <Footer />
-    </>
+    </div>
   )
 }
 

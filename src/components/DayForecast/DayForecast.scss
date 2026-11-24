@@ -1,17 +1,17 @@
 @use "../../scss/abstracts" as *;
 
-.c-day-forecast{
+.c-day-forecast {
     display: flex;
     flex-flow: column;
-    gap: 1.25rem;
+    gap: clamp(1.25rem, 3.75vw, 1.875rem);
 
-    &__overview{
+
+    &__overview {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-self: center;
+        align-items: center;
         min-height: 17.8rem;
-        max-width: 21.875rem;
         width: 100%;
         gap: 1.25rem;
         background: var(--blue-500) url("../../assets/images/bg-today-small.svg") no-repeat center;
@@ -19,31 +19,28 @@
         border-radius: $radius-lg;
     }
 
-    &__location-info{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.3125rem;
+    &__location-info {
+        text-align: center;
     }
 
-    &__location{
-        margin-block: 0 0.3125em;
+    &__location {
+        margin-block: 0 0.8rem;
     }
 
-    &__date{
+    &__date {
         color: var(--neutral-200);
     }
 
-    &__weather{
+    &__weather {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
         gap: 1.25rem;
-        
+        margin-inline-end: -0.3125rem;
     }
 
-    &__climate-icon{
+    &__climate-icon {
         width: 7.5rem;
     }
 
@@ -51,29 +48,54 @@
         font-size: var(--font-size-display);
         font-weight: $font-weight-semibold;
         font-style: italic;
+        letter-spacing: 5px;
         margin: 0;
     }
 
-    &__conditions{
+    &__temperature-icon{
+        margin-inline-start: -5px;
+    }
+
+    &__conditions {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(8.125rem, 1fr));
-        gap: 0.875rem;
-        max-width: 50rem;
+        grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+        gap: clamp(0.9735rem, 3vw, 1.5rem);
     }
 
-    &__condition{
-        max-width: 11.25rem;
-        padding: 1.25rem;
+    &__condition {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25em;
+        padding: 1.25rem 1.25rem 1rem 1.25rem;
     }
 
-    &__condition-label{
+    &__condition-label {
         color: var(--neutral-200);
-        margin-block-end: 1.25rem;
     }
 
-    &__condition-value{
+    &__condition-value {
         font-size: var(--font-size-2xl);
         font-weight: 300;
         margin: 0;
+        letter-spacing: 1px;
+    }
+
+    @include breakpoint(28.125rem) {
+        &__overview {
+            background-image: url("../../assets/images/bg-today-large.svg");
+        }
+    }
+
+    @include breakpoint(38rem) {
+        &__overview {
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 0;
+            padding-inline: 1.5625rem;
+        }
+
+        &__location-info {
+            text-align: start;
+        }
     }
 }

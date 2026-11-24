@@ -1,23 +1,62 @@
+@use ".//abstracts/" as *;
+
 #root {
-    width: 100%;
-    max-width: 75rem;
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: center;
-    margin-inline: auto;
     padding: 1.5rem 1rem;
 }
 
-.l-main{
+.l-container {
+    max-width: 76rem;
+    margin-inline: auto;
+}
+
+.l-main {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-block-start: 3rem;
 }
 
-.l-forecasts{
-    width: 100%;
+.l-forecasts {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    margin-block-start: 2rem;;
+    max-width: 50rem;
+    width: 100%;
+    margin-block-start: 2rem;
+}
+
+@include breakpoint(37.5rem) {
+    .l-forecasts {
+        margin-block-start: 3rem;
+        gap: 3rem;
+    }
+}
+
+@include breakpoint(65.625rem) {
+    .l-main {
+        margin-block-start: 4rem;
+    }
+
+    .l-forecasts {
+        display: grid;
+        grid-template-columns: minmax(37rem, 50rem) minmax(21rem, 1fr);
+        align-items: flex-start;
+        grid-template-areas:
+            "day hourly"
+            "daily hourly";
+        gap: 3rem 2rem;
+        max-width: none;
+    }
+
+    .c-day-forecast {
+        grid-area: day;
+    }
+
+    .c-daily-forecast {
+        grid-area: daily;
+    }
+
+    .c-hourly-forecast {
+        grid-area: hourly;
+    }
 }
