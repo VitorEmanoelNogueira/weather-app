@@ -1,9 +1,54 @@
-import { useRef } from "react";
+import { useState, useRef } from "react";
 import "./UnitsMenu.scss";
 
-export default function UnitsMenu() {
+export default function UnitsMenu({ units, setUnits }) {
+    const [nextUnitSystem, setNextUnitSystem] = useState(("Imperial"))
 
     const menuTitle = useRef(null)
+
+    function handleUnitChange(event) {
+        if (event.target.name === "change-system") {
+            if (event.target.value === "Imperial") {
+                setUnits({
+                    temperature: "fahrenheit",
+                    windSpeed: "mph",
+                    precipitation: "in"
+                })
+                setNextUnitSystem("Metric")
+            }
+
+            if (event.target.value === "Metric") {
+                setUnits({
+                    temperature: "celsius",
+                    windSpeed: "km/h",
+                    precipitation: "mm"
+                })
+                setNextUnitSystem("Imperial")
+            }
+
+            return;
+        }
+
+        if (!Object.hasOwn(units, event.target.name)) return
+
+        const nextUnits = {
+            ...units,
+            [event.target.name]: event.target.value
+        }
+
+        setUnits(nextUnits);
+
+        const isSystemMetric = Object.values(nextUnits).every(unit =>
+            ["celsius", "km/h", "mm"].includes(unit)
+        );
+        const isSystemImperial = Object.values(nextUnits).every(unit =>
+            ["fahrenheit", "mph", "in"].includes(unit)
+        );
+
+        if (isSystemMetric) { setNextUnitSystem("Imperial") }
+        if (isSystemImperial) { setNextUnitSystem("Metric") }
+    }
+
 
     return (
         <div className="c-unit">
@@ -34,43 +79,86 @@ export default function UnitsMenu() {
                 <button
                     type="button"
                     className="c-unit__button o-dropdown-panel__option"
-                >Switch to Imperial</button>
+                    name="change-system"
+                    value={nextUnitSystem}
+                    onClick={handleUnitChange}
+                >Switch to {nextUnitSystem}</button>
 
-                <fieldset className="c-unit__fieldset">
-                    <legend className="c-unit__fieldset-title">Temperature</legend>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        Celsius (°C) 
-                        <input className="c-unit__option-input" type="radio" name="temperature" value="celsius" defaultChecked />
-                    </label>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        Fahrenheit (°F) 
-                        <input className="c-unit__option-input" type="radio" name="temperature" value="fahrenheit" />
-                    </label>
-                </fieldset>
+                <div className="c-unit__units-groups" onChange={handleUnitChange}>
 
-                <fieldset className="c-unit__fieldset">
-                    <legend className="c-unit__fieldset-title">Wind Speed</legend>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        km/h 
-                        <input className="c-unit__option-input" type="radio" name="windSpeed" value="kmh" defaultChecked />
-                    </label>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        mph 
-                        <input className="c-unit__option-input" type="radio" name="windSpeed" value="mph" />
-                    </label>
-                </fieldset>
+                    <fieldset className="c-unit__fieldset">
+                        <legend className="c-unit__fieldset-title">Temperature</legend>
 
-                <fieldset className="c-unit__fieldset">
-                    <legend className="c-unit__fieldset-title">Precipitation</legend>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        Millimeters (mm) 
-                        <input className="c-unit__option-input" type="radio" name="precipitation" value="mm" defaultChecked />
-                    </label>
-                    <label className="c-unit__option o-dropdown-panel__option">
-                        Inches (in) 
-                        <input className="c-unit__option-input" type="radio" name="precipitation" value="in" />
-                    </label>
-                </fieldset>
+                        <label className="c-unit__option o-dropdown-panel__option">
+                            Celsius (°C)
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="temperature"
+                                value="celsius"
+                                checked={"celsius" === units.temperature} />
+                        </label>
+
+                        <label className="c-unit__option o-dropdown-panel__option">
+                            Fahrenheit (°F)
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="temperature"
+                                value="fahrenheit"
+                                checked={"fahrenheit" === units.temperature} />
+                        </label>
+                    </fieldset>
+                    <fieldset className="c-unit__fieldset">
+                        <legend className="c-unit__fieldset-title">Wind Speed</legend>
+
+                        <label
+                            className="c-unit__option o-dropdown-panel__option">
+                            km/h
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="windSpeed"
+                                value="km/h"
+                                checked={"km/h" === units.windSpeed} />
+                        </label>
+
+                        <label className="c-unit__option o-dropdown-panel__option">
+                            mph
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="windSpeed"
+                                value="mph"
+                                checked={"mph" === units.windSpeed} />
+                        </label>
+                    </fieldset>
+
+                    <fieldset className="c-unit__fieldset">
+                        <legend className="c-unit__fieldset-title">Precipitation</legend>
+
+                        <label className="c-unit__option o-dropdown-panel__option">
+                            Millimeters (mm)
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="precipitation"
+                                value="mm"
+                                checked={"mm" === units.precipitation} />
+                        </label>
+
+                        <label className="c-unit__option o-dropdown-panel__option">
+                            Inches (in)
+                            <input
+                                className="c-unit__option-input"
+                                type="radio"
+                                name="precipitation"
+                                value="in"
+                                checked={"in" === units.precipitation} />
+                        </label>
+                    </fieldset>
+                </div>
+
             </div>
         </div>
     )

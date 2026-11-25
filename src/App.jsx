@@ -1,4 +1,4 @@
-
+import { useState } from "react"
 import "./_App.scss"
 import Header from "./components/Header/Header"
 import Search from "./components/Search/Search"
@@ -8,18 +8,33 @@ import HourlyForecast from "./components/HourlyForecast/HourlyForecast"
 import Footer from "./components/Footer/Footer"
 
 function App() {
+
+  const [units, setUnits] = useState({
+    temperature: "celsius",
+    windSpeed: "km/h",
+    precipitation: "mm"
+  })
+  
   return (
     <div className="l-container">
-      <Header />
+      <Header units={units} setUnits={setUnits} />
 
       <main className="l-main">
         <h1>How’s the sky looking today?</h1>
         <Search />
         
         <div className="l-forecasts">
-          <DayForecast />
-          <DailyForecast />
-          <HourlyForecast />
+          <DayForecast 
+          units={units}
+          />
+
+          <DailyForecast 
+          temperatureUnit={units.temperature}
+          />
+
+          <HourlyForecast 
+          temperatureUnit={units.temperature}
+          />
         </div>
       </main>
 
