@@ -58,7 +58,7 @@
 
     &__conditions {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(9.75rem, 1fr));
         gap: clamp(0.9735rem, 3vw, 1.5rem);
     }
 
@@ -67,6 +67,7 @@
         flex-direction: column;
         gap: 1.25em;
         padding: 1.25rem 1.25rem 1rem 1.25rem;
+        min-width: 9.75rem;
     }
 
     &__condition-label {
